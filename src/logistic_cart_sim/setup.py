@@ -1,0 +1,53 @@
+from setuptools import setup
+import os
+from glob import glob
+
+package_name = 'logistic_cart_sim'
+
+setup(
+    name=package_name,
+    version='0.1.0',
+
+    # ✅ Python package
+    packages=[package_name],
+
+    data_files=[
+        # Required for ROS2
+        ('share/ament_index/resource_index/packages',
+            ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+
+        # Launch files
+        (os.path.join('share', package_name, 'launch'),
+            glob('launch/*.py')),
+
+        # Worlds
+        (os.path.join('share', package_name, 'worlds'),
+            glob('worlds/*')),
+
+        # URDF
+        (os.path.join('share', package_name, 'urdf'),
+            glob('urdf/*')),
+
+        # Config
+        (os.path.join('share', package_name, 'config'),
+            glob('config/*')),
+    ],
+
+    install_requires=['setuptools'],
+    zip_safe=True,
+
+    maintainer='Sanjay',
+    maintainer_email='sanjay@example.com',
+    description='Autonomous Logistic Cart simulation with ROS2 Jazzy + Gazebo Harmonic',
+    license='Apache-2.0',
+
+    tests_require=['pytest'],
+
+    # ✅ EXECUTABLES
+    entry_points={
+        'console_scripts': [
+            'odom_tf = logistic_cart_sim.tf_relay:main',
+        ],
+    },
+)
